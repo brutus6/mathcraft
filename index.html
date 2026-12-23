@@ -1,198 +1,132 @@
-<!doctype html>
-<html lang="en-GB">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <title>MathCraft · mine, craft &amp; master your times tables</title>
-  <meta name="description" content="A blocky mining and crafting adventure where every block is a times-table question. Practise the 2 to 12 times tables while you explore, craft and build.">
-  <meta name="theme-color" content="#1a1430">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="MathCraft">
-  <meta property="og:title" content="MathCraft">
-  <meta property="og:description" content="Mine blocks. Craft tools. Master your times tables!">
-  <meta property="og:image" content="https://brutus6.github.io/mathcraft/og.png">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon-180.png">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=e9ab6cf5">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>MathCraft: Isle of the Times Stones</title>
+<meta name="description" content="A 3D island adventure where times tables light the way. Dig, craft and build, and light all 11 Times Stones.">
+<meta name="theme-color" content="#0d3346">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:title" content="MathCraft: Isle of the Times Stones">
+<meta property="og:description" content="A 3D island adventure where times tables light the way.">
+<meta property="og:image" content="https://brutus6.github.io/mathcraft/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=fb703e9d">
 </head>
 <body>
-  <canvas id="world"></canvas>
+<canvas id="view"></canvas>
 
-  <!-- ===== TITLE ===== -->
-  <div id="title" class="screen">
-    <div class="title-inner">
-      <h1 class="logo"><span class="l1">MATH</span><span class="l2">CRAFT</span></h1>
-      <p class="tag">Mine blocks. Craft tools. <b>Master your times tables!</b></p>
-      <p class="welcome" id="titleWelcome"></p>
-      <div class="title-btns">
-        <button id="btnPlay" class="mc-btn big green">▶ Play</button>
-        <button id="btnNewWorld" class="mc-btn">New world</button>
-        <button id="btnHow" class="mc-btn">How to play</button>
-      </div>
-    </div>
+<!-- Title and loading -->
+<div id="title">
+  <div class="brand">
+    <h1>MathCraft</h1>
+    <p class="sub">Isle of the Times Stones</p>
   </div>
-
-  <!-- ===== HUD ===== -->
-  <div id="hud" hidden>
-    <div class="hud-left">
-      <div id="hearts" class="hearts"></div>
-      <div class="lvl-row"><span class="lvl-badge">Lv <b id="lvl">1</b></span><div class="xpbar"><i id="xpfill"></i></div></div>
-      <div id="depth" class="depth"></div>
-    </div>
-    <div id="quest" class="quest"></div>
-    <div class="hud-right">
-      <button id="btnCraft" class="hbtn" aria-label="Crafting"><img id="craftIco" alt=""><span id="craftDot" class="dot" hidden></span></button>
-      <button id="btnBook" class="hbtn" aria-label="Times table book"><span class="book-ico">×</span></button>
-      <button id="btnMenu" class="hbtn" aria-label="Menu"><span class="menu-ico"><i></i><i></i><i></i></span></button>
-    </div>
-    <div id="combo" class="combo" hidden></div>
-    <div id="hotbar" class="hotbar"></div>
-    <div id="touch" class="touch" hidden>
-      <div class="pad pad-l"><button data-k="left" aria-label="Left">◀</button><button data-k="right" aria-label="Right">▶</button></div>
-      <div class="pad pad-r"><button data-k="down" aria-label="Down">▼</button><button data-k="up" class="jump" aria-label="Jump">▲</button></div>
-    </div>
+  <div id="loading">
+    <p id="loadText">Getting ready</p>
+    <div class="track"><i id="loadBar"></i></div>
   </div>
-
-  <div id="floaters"></div>
-  <div id="toast" class="toast"></div>
-
-  <!-- ===== MODALS ===== -->
-  <div class="modal" id="mNew" hidden>
-    <div class="panel">
-      <h2>New miner</h2>
-      <label class="field"><span>What's your name?</span><input id="inName" maxlength="12" autocomplete="off" placeholder="Your name"></label>
-      <p class="field-label">Pick your shirt</p>
-      <div class="swatches" id="inShirt"></div>
-      <button id="btnStart" class="mc-btn big green wide">Start mining!</button>
-    </div>
+  <div id="start" hidden>
+    <button id="play" class="big">Begin the adventure</button>
+    <p class="how">Walk <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · Look with the mouse · Use <kbd>click</kbd> · Build <kbd>right-click</kbd> · Workshop <kbd>C</kbd> · Book <kbd>B</kbd></p>
   </div>
+  <p class="credits">Textures from Poly Haven and ambientCG (CC0). Made with three.js (MIT).</p>
+</div>
 
-  <div class="modal quiz-modal" id="mQuiz" hidden>
-    <div class="panel quiz">
-      <div class="quiz-top"><img id="qIcon" alt=""><span id="qTitle">Mine</span><span id="qProg" class="qprog"></span></div>
-      <div class="qline" id="qLine"><span id="qA">7</span><span class="op">×</span><span id="qB">8</span><span class="op">=</span><span id="qAns" class="ans">?</span></div>
-      <div class="qhint" id="qHint"></div>
-      <div class="qtimer" id="qTimerWrap" hidden><i id="qTimer"></i></div>
-      <div class="keypad" id="qPad">
-        <button data-d="1">1</button><button data-d="2">2</button><button data-d="3">3</button>
-        <button data-d="4">4</button><button data-d="5">5</button><button data-d="6">6</button>
-        <button data-d="7">7</button><button data-d="8">8</button><button data-d="9">9</button>
-        <button data-d="del" class="del">⌫</button><button data-d="0">0</button><button data-d="ok" class="ok">✓</button>
-      </div>
-      <button id="qCancel" class="link-btn">Not now</button>
-    </div>
+<!-- Heads-up display -->
+<div id="hud" hidden>
+  <div class="top">
+    <div class="chip glass lvl"><span class="badge" id="level">1</span><div class="xpbar"><i id="xp"></i></div></div>
+    <div class="chip glass"><i class="ico stoneicon"></i><span id="lit">0 / 11</span></div>
+    <div class="chip glass" id="chargeBox" title="Hammer power: each dig uses one"><i class="ico bolt"></i><span id="charge">0</span></div>
+    <div class="spacer"></div>
+    <button class="chip glass btn" id="btnCraft" data-open="workshop" aria-label="Workshop">Workshop <kbd>C</kbd></button>
+    <button class="chip glass btn" data-open="book" aria-label="Book">Book <kbd>B</kbd></button>
+    <button class="chip glass btn" data-open="menu" aria-label="Menu">Menu <kbd>M</kbd></button>
   </div>
-
-  <div class="modal" id="mCraft" hidden>
-    <div class="panel wide-panel">
-      <button class="x" data-close>×</button>
-      <h2>Crafting</h2>
-      <p class="sub">Collect the items, then answer the crafting challenge to make it!</p>
-      <div class="craft-list" id="craftList"></div>
-    </div>
+  <div class="quest glass">
+    <b id="questText"></b>
+    <span id="questHint"></span>
+    <em id="questCount"></em>
   </div>
+  <div class="cross"></div>
+  <div id="aimText"></div>
+  <div id="clickHint" hidden>Click to look around</div>
+  <div id="bar"></div>
+</div>
 
-  <div class="modal" id="mBook" hidden>
-    <div class="panel wide-panel">
-      <button class="x" data-close>×</button>
-      <h2>Times Table Book</h2>
-      <p class="sub">Earn ★ stars by answering quickly and correctly. Gold ★ = mastered!</p>
-      <div class="book-grid" id="bookGrid"></div>
-      <div class="book-detail" id="bookDetail" hidden></div>
+<div id="toasts"></div>
+
+<!-- Question panel -->
+<div id="quiz" hidden>
+  <div class="card glass">
+    <h2 id="qTitle"></h2>
+    <div id="qDots"></div>
+    <p id="qText"></p>
+    <div id="qAnswer" class="blank">?</div>
+    <p id="qHelp"></p>
+    <div id="pad">
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="del" class="del" aria-label="Delete">⌫</button><button data-k="0">0</button><button data-k="ok" class="ok">OK</button>
     </div>
+    <button id="qLeave" class="link">Leave for now</button>
   </div>
+</div>
 
-  <div class="modal" id="mMenu" hidden>
-    <div class="panel">
-      <button class="x" data-close>×</button>
-      <h2>Menu</h2>
-      <div class="menu-btns">
-        <button class="mc-btn green" data-close>Back to game</button>
-        <button class="mc-btn" id="mChar">My miner</button>
-        <button class="mc-btn" id="mSound">Sound: on</button>
-        <button class="mc-btn" id="mHow">How to play</button>
-        <button class="mc-btn" id="mParent">Grown-ups corner</button>
-        <button class="mc-btn" id="mTitle">Save &amp; quit</button>
-      </div>
-    </div>
+<!-- Workshop -->
+<div id="workshop" class="panel" hidden>
+  <div class="sheet glass">
+    <header><h2>Workshop</h2><button data-close class="x" aria-label="Close">✕</button></header>
+    <h3>Craft</h3>
+    <div id="recipes" class="list"></div>
+    <h3>Building kits</h3>
+    <p class="note">Face an open spot. The kit builds itself in front of you.</p>
+    <div id="kits" class="list"></div>
   </div>
+</div>
 
-  <div class="modal" id="mChar" hidden>
-    <div class="panel">
-      <button class="x" data-close>×</button>
-      <h2>My miner</h2>
-      <canvas id="charPreview" width="60" height="120"></canvas>
-      <label class="field"><span>Name</span><input id="charName" maxlength="12" autocomplete="off"></label>
-      <p class="field-label">Shirt <small>(more unlock as you level up)</small></p>
-      <div class="swatches" id="charShirts"></div>
-      <p class="field-label">Helmet</p>
-      <div class="swatches" id="charHelmets"></div>
-    </div>
+<!-- Book -->
+<div id="book" class="panel" hidden>
+  <div class="sheet glass">
+    <header><h2>Book of Tables</h2><button data-close class="x" aria-label="Close">✕</button></header>
+    <p class="note">Each table earns up to three stars. A glowing table means its Times Stone is alight.</p>
+    <div id="tables"></div>
   </div>
+</div>
 
-  <div class="modal" id="mParent" hidden>
-    <div class="panel wide-panel">
-      <button class="x" data-close>×</button>
-      <h2>Grown-ups corner</h2>
-      <div id="parentGate">
-        <p class="sub">Just checking you're a grown-up!</p>
-        <p class="gate-q" id="parentQ"></p>
-        <input id="parentIn" inputmode="numeric" autocomplete="off" class="gate-in">
-        <button id="parentGo" class="mc-btn green">Enter</button>
-      </div>
-      <div id="parentBody" hidden></div>
-    </div>
+<!-- Menu -->
+<div id="menu" class="panel" hidden>
+  <div class="sheet glass">
+    <header><h2>Menu</h2><button data-close class="x" aria-label="Close">✕</button></header>
+    <label class="row"><span>Sound and music</span><input type="checkbox" id="optSound"></label>
+    <label class="row"><span>Graphics</span><select id="optQuality"><option value="auto">Automatic</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+    <h3>Grown-ups</h3>
+    <label class="row"><span>Include division questions</span><input type="checkbox" id="optDivide"></label>
+    <label class="row"><span>Include missing-number questions</span><input type="checkbox" id="optMissing"></label>
+    <p class="note">Tables to practise</p>
+    <div id="optTables"></div>
+    <p id="stats" class="note"></p>
+    <p id="tricky" class="note"></p>
+    <button id="newIsle" class="danger">Start a new island</button>
   </div>
+</div>
 
-  <div class="modal" id="mHow" hidden>
-    <div class="panel wide-panel">
-      <button class="x" data-close>×</button>
-      <h2>How to play</h2>
-      <ol class="how">
-        <li><b>Move</b> with the arrow keys (or the ◀ ▶ ▲ buttons). You hop up small steps by yourself.</li>
-        <li><b>Tap a block</b> next to you to mine it. Answer the times-table question to break it!</li>
-        <li><b>Deeper = trickier.</b> Dirt uses ×2, ×5, ×10. Stone ×3, ×4, ×11. Iron ×6, ×7. Gold ×8, ×9. Diamonds ×12 and the trickiest facts.</li>
-        <li><b>Craft</b> with the ⚒ button: planks, a crafting bench, then pickaxes. Better pickaxes let you dig deeper.</li>
-        <li><b>Got one wrong?</b> No problem: you'll see the answer, type it in, and that fact comes back later so you learn it.</li>
-        <li><b>Build!</b> Pick a block in your hotbar, then tap an empty space to place it. Torches light up dark caves.</li>
-        <li><b>At night</b> slimes come out. Tap them and answer fast to make them go <i>poof</i>! Or craft a bed to sleep.</li>
-        <li>Open the <b>×</b> book to see your stars. Get a gold star on every table to become a MathCraft Master!</li>
-      </ol>
-      <button class="mc-btn green wide" data-close>Let's go!</button>
-    </div>
-  </div>
+<!-- Touch controls -->
+<div id="touch" hidden>
+  <div id="stick"><div id="nub"></div></div>
+  <button id="tJump" aria-label="Jump">Jump</button>
+  <button id="tUse" aria-label="Use">Use</button>
+  <button id="tPlace" aria-label="Build">Build</button>
+</div>
 
-  <div class="modal" id="mFaint" hidden>
-    <div class="panel center">
-      <h2>You fainted!</h2>
-      <p class="sub">Don't worry, you keep all your stuff. Slimes only come out on the surface at night, so dig in underground or craft a bed!</p>
-      <button id="btnRespawn" class="mc-btn big green wide">Respawn</button>
-    </div>
-  </div>
-
-  <div class="modal" id="mWin" hidden>
-    <div class="panel center">
-      <img id="winIco" class="win-ico" alt="">
-      <h2>MathCraft Champion!</h2>
-      <p class="sub" id="winText"></p>
-      <button class="mc-btn big green wide" data-close>Keep exploring</button>
-    </div>
-  </div>
-
-  <div class="modal" id="mConfirm" hidden>
-    <div class="panel center">
-      <h2 id="confirmTitle">Are you sure?</h2>
-      <p class="sub" id="confirmText"></p>
-      <div class="two-btns"><button class="mc-btn" id="confirmNo">No</button><button class="mc-btn red" id="confirmYes">Yes</button></div>
-    </div>
-  </div>
-
-  <script src="game.js?v=e9ab6cf5"></script>
+<script src="game.js?v=fb703e9d"></script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+<!-- VIEW COUNTER: not added yet. It must be added and seen counting on the live site before anyone is told (see PUBLISH-INSTRUCTIONS.md). -->
 </body>
 </html>

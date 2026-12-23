@@ -1,15 +1,17 @@
-# MathCraft
+# MathCraft: Isle of the Times Stones
 
-A blocky mining & crafting adventure for practising the **2–12 times tables**.
+A 3D island adventure for practising the 2 to 12 times tables. Dig, craft and build, and light all 11 Times Stones.
 
-**Play:** https://brutus6.github.io/mathcraft/
+Play: https://brutus6.github.io/mathcraft/
 
-- Every block you mine is a times-table question, and deeper blocks use harder tables:
-  dirt ×2/×5/×10, stone ×3/×4/×11, iron ×6/×7, gold ×8/×9, diamonds ×12 and the trickiest facts.
-- Craft planks → crafting bench → pickaxes (wood → stone → iron → diamond) → the Golden Crown. Each craft is a short challenge.
-- Wrong answers show the skip-count and ask you to type the right answer; tricky facts come back more often (spaced repetition).
-- The Times Table Book shows stars for each table. The Grown-ups corner shows accuracy, tricky facts and lets you choose which tables are in play.
-- Day/night, torches in dark caves, night-time slimes, XP levels, combos and unlockable colours.
-- Works on tablets, phones and computers; installable as an app; progress is saved on the device.
+- Every tree, crystal, recipe and building kit asks a maths question. Each Times Stone holds a trial on one table.
+- Spaced repetition brings tricky facts back sooner. Wrong answers show how to count up to the right one.
+- Progress is saved in the browser. Progress from the first (2D) MathCraft carries over.
+- Keyboard and mouse, or touch.
 
-Plain HTML/CSS/JS with no build step. All art and sound are generated in code (`game.js`).
+The first, 2D version of MathCraft is in this repo's history, tagged `2d-final`.
+
+## Credits
+
+- Textures: [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com), CC0.
+- 3D engine: [three.js](https://threejs.org), MIT licence (see `LICENSE-three.txt`).

@@ -1,5 +1,6 @@
-// Network-first and always revalidated, so updates show at once; cached copy when offline.
-const CACHE = 'mathcraft-v1';
+// MathCraft 3D offline support. Network first, so updates show at once; the cached copy is used only when offline.
+// A new cache name (the 2D game used 'mathcraft-v1'); activating deletes every older cache, including the 2D game's.
+const CACHE = 'mathcraft3d-v1';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
